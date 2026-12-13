@@ -1,0 +1,112 @@
+{
+  "version": "2026.12.2",
+  "verifiedAt": "2026-12-03",
+  "rateLimitsMs": {
+    "www.qstheory.cn": 1500,
+    "feed.quanwenrss.com": 400,
+    "zjnews.zjol.com.cn": 400,
+    "www.lifeweek.com.cn": 600,
+    "lw.xinhuanet.com": 400,
+    "lw.news.cn": 400,
+    "www.yicai.com": 400,
+    "api.cbnweek.com": 400,
+    "dt.yicai.com": 400
+  },
+  "alertRules": {
+    "minSuccessRate": 0.6,
+    "minAvgContentLen": 500,
+    "consecutiveFailureThreshold": 3,
+    "windowHours": 24
+  },
+  "sources": {
+    "qiushi": {
+      "name": "《求是》",
+      "columnLabel": "本刊编辑部",
+      "primaryMethod": "rss",
+      "rssFeeds": [
+        "https://feed.quanwenrss.com/feed/qiushi-wp.xml",
+        "https://feed.quanwenrss.com/feed/qiushi-yc.xml",
+        "https://feed.quanwenrss.com/feed/qiushi-yw.xml"
+      ],
+      "fallbackPortalUrl": "https://www.qstheory.cn/",
+      "fallbackIssuePattern": "https://www.qstheory.cn/dukan/qs/{year}/{issue}/",
+      "bodySelectors": [
+        "section.container div.clipboard_text",
+        "div.clipboard_text",
+        "div.text",
+        "div.content"
+      ]
+    },
+    "zjxc": {
+      "name": "浙江宣传",
+      "columnLabel": "时评与思想专栏",
+      "listUrls": [
+        "https://zjnews.zjol.com.cn/zjxc/index_1.shtml",
+        "https://zjnews.zjol.com.cn/zjxc/index_2.shtml"
+      ],
+      "articleUrlRegex": "t\\d{8}_\\d+\\.shtml",
+      "bodySelectors": [
+        "article",
+        "main",
+        "div.content",
+        "div.article-content",
+        "div.artCon"
+      ]
+    },
+    "lifeweek": {
+      "name": "《三联生活周刊》",
+      "columnLabel": "卷首语 · 专栏评论",
+      "listApiTemplate": "https://www.lifeweek.com.cn/api/userWebFollow/getFollowTagContentList?type=3&sort=2&tagId={tagId}&pgSize=20",
+      "verifiedTagIds": [
+        { "tagId": 42, "name": "观察" },
+        { "tagId": 5, "name": "专栏" },
+        { "tagId": 1, "name": "封面故事" },
+        { "tagId": 39, "name": "思想" }
+      ],
+      "articleUrlTemplate": "https://www.lifeweek.com.cn/article/{id}",
+      "bodySelectors": [
+        "div.acticle-content",
+        "div.article-content",
+        "#content",
+        "article",
+        "div.content",
+        "div.daodu"
+      ]
+    },
+    "liaowang": {
+      "name": "《瞭望》新闻周刊",
+      "columnLabel": "瞭望评",
+      "entryUrls": [
+        "https://lw.news.cn/sp2.htm",
+        "https://lw.news.cn/",
+        "http://lw.xinhuanet.com/sp2.htm"
+      ],
+      "bodySelectors": [
+        "#detailContent",
+        "#detail",
+        "div.xlcontent",
+        "article",
+        "[class*='article']",
+        "[class*='content']",
+        "#content"
+      ]
+    },
+    "yicai": {
+      "name": "《第一财经》",
+      "columnLabel": "编者按 · 商业评论",
+      "verifiedEndpoints": {
+        "yicaiLatest": "https://www.yicai.com/api/ajax/getlatest?page=1&pagesize=80",
+        "cbnweekV5": "https://api.cbnweek.com/v5/first_page_infos?per=10&page=1",
+        "cbnweekV4FallbackNote": "api2021.cbnweek.com unreachable (fetch failed); /v4/articles/{id} requires app auth (401)",
+        "dtYicaiList": "https://dt.yicai.com/api/getNewsList?page=1&rid=2&cid=&pageSize=10"
+      },
+      "bodySelectors": [
+        "div.m-txt",
+        "div.article-content",
+        "#multi-text",
+        "article",
+        "div.content"
+      ]
+    }
+  }
+}

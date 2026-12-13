@@ -1,0 +1,142 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main, master]
+    paths-ignore: ['public/data/**', '**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Setup Android SDK (API 35 / Build-Tools 35)
+        uses: android-actions/setup-android@v3
+
+      - name: Cache Gradle dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('package-lock.json', 'capacitor.config.json') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
+      - name: Install npm dependencies
+        run: npm ci --legacy-peer-deps || npm install --legacy-peer-deps
+
+      - name: Build Capacitor Web Assets
+        run: npm run build:cap
+
+      - name: Generate and Sync Capacitor Android Project
+        run: |
+          rm -rf android
+          npx cap add android
+          npx cap sync android
+
+      - name: Restore Icons and Configure Android SDK 35 & Permissions
+        run: |
+          if [ -d "resources/android-res" ]; then
+            cp -r resources/android-res/* android/app/src/main/res/
+          elif [ -f "public/pwa-512x512.png" ]; then
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
+            for dir in android/app/src/main/res/mipmap-*; do
+              if [ -d "$dir" ]; then
+                cp public/pwa-512x512.png "$dir/ic_launcher.png"
+                cp public/pwa-512x512.png "$dir/ic_launcher_round.png"
+              fi
+            done
+          fi
+
+          VARS_FILE="android/variables.gradle"
+          if [ -f "$VARS_FILE" ]; then
+            sed -i 's/compileSdkVersion = [0-9]*/compileSdkVersion = 35/g' "$VARS_FILE"
+            sed -i 's/targetSdkVersion = [0-9]*/targetSdkVersion = 35/g' "$VARS_FILE"
+            sed -i 's/minSdkVersion = [0-9]*/minSdkVersion = 24/g' "$VARS_FILE"
+          fi
+
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          if [ -f "$MANIFEST" ]; then
+            node -e "
+            const fs = require('fs');
+            const manifestPath = 'android/app/src/main/AndroidManifest.xml';
+            let xml = fs.readFileSync(manifestPath, 'utf8');
+            xml = xml.replace(/\s*android:screenOrientation=\"[^\"]*\"/g, '');
+
+            const appAttrs = [
+              ['android:largeHeap', 'true'],
+              ['android:hardwareAccelerated', 'true'],
+              ['android:usesCleartextTraffic', 'true'],
+              ['android:resizeableActivity', 'true'],
+            ];
+            for (const [attr, val] of appAttrs) {
+              if (!xml.includes(attr)) {
+                xml = xml.replace('<application', '<application ' + attr + '=\"' + val + '\"');
+              }
+            }
+
+            const permissions = [
+              'android.permission.INTERNET',
+              'android.permission.ACCESS_NETWORK_STATE',
+              'android.permission.RECORD_AUDIO',
+              'android.permission.POST_NOTIFICATIONS',
+              'android.permission.SCHEDULE_EXACT_ALARM',
+              'android.permission.USE_EXACT_ALARM',
+            ];
+            for (const perm of permissions) {
+              if (!xml.includes(perm)) {
+                xml = xml.replace(
+                  '<application',
+                  '<uses-permission android:name=\"' + perm + '\" />\n    <application'
+                );
+              }
+            }
+
+            fs.writeFileSync(manifestPath, xml, 'utf8');
+            "
+          fi
+
+      - name: Compile Debug APK (Gradle 8.11+ / Java 21)
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Generate Build Summary
+        run: |
+          APP_VER=$(node -p "try { require('./package.json').version || '1.0.0' } catch(e) { '1.0.0' }")
+          APK_PATH=$(find android/app/build/outputs/apk/debug -name "*.apk" | head -n 1)
+          APK_SIZE=$(du -h "$APK_PATH" 2>/dev/null | cut -f1)
+          echo -e "### Android APK Build Summary\n- **Status**: Success\n- **App ID**: \`com.joyousure.icalendar\`\n- **App Name**: \`iCalendar\`\n- **Version**: \`${APP_VER}\`\n- **Target SDK**: \`35 (Java 21)\`\n- **Build Run**: \`#${{ github.run_number }}\`\n- **APK Path**: \`${APK_PATH:-not found}\` (${APK_SIZE:-unknown})" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Debug APK Artifact
+        uses: actions/upload-artifact@v5
+        with:
+          name: iCalendar-android-debug
+          path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error

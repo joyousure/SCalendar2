@@ -1,0 +1,74 @@
+name: Scrape Opinions and Macro Data
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scrape-data-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  scrape-and-commit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node.js with npm cache
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Run Opinions and Macro scrapers
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          mkdir -p public/data
+          [ -f public/data/opinions.json ] && cp public/data/opinions.json /tmp/opinions.bak.json || true
+          [ -f public/data/macro.json ] && cp public/data/macro.json /tmp/macro.bak.json || true
+
+          node scripts/scrape.mjs || echo "::warning::scrape.mjs exited with error, checking fallback"
+          node scripts/scrape-macro.mjs || echo "::warning::scrape-macro.mjs exited with error, checking fallback"
+
+      - name: Guard against empty or corrupted data overwrite
+        run: |
+          OPINIONS_SIZE=$(wc -c < public/data/opinions.json 2>/dev/null || echo 0)
+          MACRO_SIZE=$(wc -c < public/data/macro.json 2>/dev/null || echo 0)
+          echo "New opinions.json size: ${OPINIONS_SIZE} bytes"
+          echo "New macro.json size: ${MACRO_SIZE} bytes"
+
+          if [ "$OPINIONS_SIZE" -lt 5000 ] && [ -f /tmp/opinions.bak.json ]; then
+            echo "::warning::opinions.json too small (${OPINIONS_SIZE}B), restoring backup!"
+            cp /tmp/opinions.bak.json public/data/opinions.json
+          fi
+
+          if [ "$MACRO_SIZE" -lt 200 ] && [ -f /tmp/macro.bak.json ]; then
+            echo "::warning::macro.json too small (${MACRO_SIZE}B), restoring backup!"
+            cp /tmp/macro.bak.json public/data/macro.json
+          fi
+
+      - name: Commit and push updated snapshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add public/data/opinions.json public/data/macro.json
+          if git diff --staged --quiet; then
+            echo "No valid data changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(data): update opinions and macro snapshots [skip ci]"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push origin "${GITHUB_REF_NAME}"

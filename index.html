@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>智能日历与待办</title>
+    <meta
+      name="description"
+      content="基于 iOS 27 设计风格的高颜值智能日历与全功能待办应用，深度融合联合国 24 时区世界地图与高精度世界时钟，支持 10 种国际语言与全本地隐私离线存储。"
+    />
+    <meta property="og:title" content="智能日历与待办" />
+    <meta
+      property="og:description"
+      content="基于 iOS 27 设计风格的高颜值智能日历与全功能待办应用，深度融合联合国 24 时区世界地图与高精度世界时钟，支持 10 种国际语言与全本地隐私离线存储。"
+    />
+    <meta name="theme-color" content="#F2F2F7" />
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('smart_calendar_settings_v2');
+          var parsed = raw ? JSON.parse(raw) : null;
+          var mode = parsed && typeof parsed.themeMode === 'string' ? parsed.themeMode : 'system';
+          var sysDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var isDark = mode === 'dark' || mode === 'amoled' || (mode === 'system' && sysDark);
+          var isAmoled = mode === 'amoled';
+          var root = document.documentElement;
+          root.classList.toggle('dark', isDark);
+          root.classList.toggle('amoled-mode', isAmoled);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', isDark ? '#000000' : '#F2F2F7');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

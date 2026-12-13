@@ -1,0 +1,819 @@
+@import "tailwindcss" source("../src");
+@source "../index.html";
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant phone-land (@media (orientation: landscape) and (max-height: 500px));
+@custom-variant tablet-up (@media (min-width: 768px) and (min-height: 501px));
+
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --ios-accent: #007AFF;
+  --ios-accent-soft: color-mix(in srgb, var(--ios-accent) 14%, transparent);
+  --ios-accent-ring: color-mix(in srgb, var(--ios-accent) 28%, transparent);
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    overscroll-behavior-y: contain;
+  }
+  html {
+    color-scheme: light;
+    background-color: #F2F2F7;
+  }
+  html.dark,
+  html.amoled-mode {
+    color-scheme: dark;
+    background-color: #000000;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Plus Jakarta Sans', system-ui, 'Segoe UI', Roboto, sans-serif;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  /* Keyboard, TV D-Pad & accessibility focus ring */
+  button:focus-visible,
+  a:focus-visible,
+  [role="button"]:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--ios-accent);
+    outline-offset: 2px;
+  }
+}
+
+.mask-fade-x {
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 26px), transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 26px), transparent 100%);
+}
+
+[dir="rtl"] .mask-fade-x {
+  -webkit-mask-image: linear-gradient(270deg, #000 0%, #000 calc(100% - 26px), transparent 100%);
+  mask-image: linear-gradient(270deg, #000 0%, #000 calc(100% - 26px), transparent 100%);
+}
+
+.ios-list-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 76px;
+}
+
+/* Custom Scrollbars */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fadeIn 0.18s ease-out both;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spinSlow 12s linear infinite;
+}
+.animate-wheel-spin {
+  animation: spinSlow 4.5s linear infinite;
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+@keyframes checkPop {
+  0% { transform: scale(0.75); }
+  55% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+.animate-check-pop {
+  animation: checkPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes handshakeRipple {
+  0% { transform: scale(0.85); opacity: 0.75; }
+  100% { transform: scale(2.15); opacity: 0; }
+}
+.animate-handshake-ripple {
+  animation: handshakeRipple 1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+.animate-handshake-ripple-delay {
+  animation: handshakeRipple 1s cubic-bezier(0.16, 1, 0.3, 1) 0.35s infinite;
+}
+
+@keyframes modalBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-modal-backdrop {
+  animation: modalBackdropIn 0.24s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@keyframes modalSlideUpFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+.animate-modal-sheet {
+  animation: modalSlideUpFade 0.32s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@keyframes tabCrossfade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-tab-crossfade {
+  animation: tabCrossfade 0.16s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@keyframes cellTapBounce {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  42% { transform: translate3d(0, -7px, 0) scale(1.08); }
+  76% { transform: translate3d(0, -3px, 0) scale(1.04); }
+  100% { transform: translate3d(0, -4px, 0) scale(1.05); }
+}
+.animate-cell-tap {
+  animation: cellTapBounce 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.month-cell-selected-lift {
+  transform: translateY(-4px) scale(1.05);
+  will-change: transform;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes monthParallaxNext {
+  from {
+    opacity: 0.45;
+    transform: translate3d(28px, 0, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+.animate-month-next {
+  animation: monthParallaxNext 0.3s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@keyframes monthParallaxPrev {
+  from {
+    opacity: 0.45;
+    transform: translate3d(-28px, 0, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+.animate-month-prev {
+  animation: monthParallaxPrev 0.3s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+/* Smooth Dark/Light/AMOLED Theme Cross-Fade */
+.theme-transitioning,
+.theme-transitioning *,
+.theme-transitioning *::before,
+.theme-transitioning *::after {
+  transition-property: background-color, color, border-color, box-shadow, fill, stroke !important;
+  transition-duration: 280ms !important;
+  transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1) !important;
+}
+
+/* Cohesive Shared-Element & View Transition Motion */
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+.animate-view-enter {
+  animation: viewEnter 0.32s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@keyframes toolExpand {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+.animate-tool-expand {
+  animation: toolExpand 0.32s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@keyframes radialItemPop {
+  from {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-radial-item {
+  animation: radialItemPop 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes dockDropletStretch {
+  0% {
+    transform: scaleX(1.16) scaleY(0.92);
+  }
+  58% {
+    transform: scaleX(0.96) scaleY(1.03);
+  }
+  100% {
+    transform: scaleX(1) scaleY(1);
+  }
+}
+.animate-dock-droplet {
+  animation: dockDropletStretch 320ms cubic-bezier(0.34, 1.45, 0.64, 1) both;
+}
+
+@keyframes syncHaloPulse {
+  0% {
+    opacity: 0.72;
+    transform: scale(0.92);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(1.38);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.38);
+  }
+}
+.animate-sync-halo {
+  animation: syncHaloPulse 1.25s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes wmSwitchSettle {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-wm-settle {
+  animation: wmSwitchSettle 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* iOS 27 Shared-Element & Directional Spring View Transitions */
+@keyframes vtSlideOutStart {
+  from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  to { opacity: 0.72; transform: translate3d(-18px, 0, 0) scale(0.982); }
+}
+@keyframes vtSlideInEnd {
+  from { opacity: 0.65; transform: translate3d(26px, 0, 0) scale(0.988); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes vtSlideOutEnd {
+  from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  to { opacity: 0.72; transform: translate3d(18px, 0, 0) scale(0.982); }
+}
+@keyframes vtSlideInStart {
+  from { opacity: 0.65; transform: translate3d(-26px, 0, 0) scale(0.988); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes vtTabSwapOut {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.986); }
+}
+@keyframes vtTabSwapIn {
+  from { opacity: 0; transform: translate3d(0, 6px, 0) scale(0.99); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+::view-transition-group(*) {
+  animation-duration: 280ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-transition-dir="forward"]::view-transition-old(main-content-pane) {
+  animation: vtSlideOutStart 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html[data-transition-dir="forward"]::view-transition-new(main-content-pane) {
+  animation: vtSlideInEnd 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html[data-transition-dir="back"]::view-transition-old(main-content-pane) {
+  animation: vtSlideOutEnd 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html[data-transition-dir="back"]::view-transition-new(main-content-pane) {
+  animation: vtSlideInStart 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html[data-transition-dir="tab"]::view-transition-old(main-content-pane) {
+  animation: vtTabSwapOut 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html[data-transition-dir="tab"]::view-transition-new(main-content-pane) {
+  animation: vtTabSwapIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-modal-backdrop,
+  .animate-modal-sheet,
+  .animate-cell-tap,
+  .animate-month-next,
+  .animate-month-prev,
+  .animate-fade-in,
+  .animate-check-pop,
+  .animate-view-enter,
+  .animate-tool-expand,
+  .animate-radial-item,
+  .animate-dock-droplet,
+  .animate-sync-halo,
+  .animate-wm-settle,
+  .animate-wheel-spin {
+    animation-duration: 0.01ms !important;
+  }
+  .month-cell-selected-lift {
+    transition-duration: 0.01ms !important;
+  }
+  .theme-transitioning,
+  .theme-transitioning *,
+  .theme-transitioning *::before,
+  .theme-transitioning *::after {
+    transition-duration: 0.01ms !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Foldable Cover Display (< 375px), Unfolded Inner & Pixel Tablet Adaptive Tuning */
+@media (max-width: 374px) {
+  html {
+    font-size: 14.5px;
+  }
+  main {
+    --foldable-cover: 1;
+  }
+}
+
+@media (min-width: 540px) and (max-aspect-ratio: 4/3) and (min-aspect-ratio: 3/4) {
+  body {
+    --foldable-inner: 1;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 620px) {
+  body {
+    --tablet-landscape: 1;
+  }
+  main {
+    padding-inline: clamp(0.5rem, 1.5vw, 1.75rem);
+  }
+}
+
+/* Smart TV / 10-Foot Experience: Safe Overscan & Prominent D-Pad Focus Rings */
+html.tv-mode {
+  font-size: 17px;
+}
+html.tv-mode body {
+  padding: clamp(16px, 2.2vh, 32px) clamp(24px, 2.8vw, 48px);
+}
+html.tv-mode button:focus-visible,
+html.tv-mode a:focus-visible,
+html.tv-mode [role="button"]:focus-visible,
+html.tv-mode [role="tab"]:focus-visible,
+html.tv-mode input:focus-visible,
+html.tv-mode select:focus-visible,
+html.tv-mode textarea:focus-visible {
+  outline: 3px solid #3B82F6;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.28);
+  transform: scale(1.02);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+/* CSS Container Queries for Economic & Market Analysis Modals */
+.econ-modal-cq {
+  container-type: inline-size;
+  container-name: econ-modal;
+}
+
+.econ-chart-cq {
+  container-type: inline-size;
+  container-name: econ-chart;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.econ-svg-responsive {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  display: block;
+}
+
+.econ-svg-area {
+  max-height: clamp(140px, 38cqi, 280px);
+}
+
+.econ-svg-compare {
+  max-height: clamp(152px, 42cqi, 310px);
+}
+
+.econ-svg-tsf {
+  max-height: clamp(180px, 48cqi, 380px);
+}
+
+.econ-svg-detail {
+  max-height: clamp(184px, 50cqi, 380px);
+}
+
+.econ-svg-tall {
+  max-height: clamp(205px, 54cqi, 480px);
+}
+
+.econ-svg-subcard {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+.econ-loans-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.econ-modal-title {
+  font-size: clamp(0.92rem, 2.7cqi, 1.25rem);
+}
+
+.econ-hero-val {
+  font-size: clamp(1.35rem, 4.6cqi, 2.1rem);
+}
+
+.econ-matrix-cq {
+  container-type: inline-size;
+  container-name: econ-matrix;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  --matrix-font: clamp(9px, 1.42dvh, 12.5px);
+  --matrix-head-font: clamp(8px, 1.24dvh, 11px);
+  --matrix-cell-py: clamp(1.5px, 0.42dvh, 7px);
+  --matrix-head-py: clamp(1.5px, 0.36dvh, 5.5px);
+  --matrix-spacing-x: 1.5px;
+  --matrix-spacing-y: clamp(0.75px, 0.18dvh, 2px);
+  --matrix-group-title: clamp(8.5px, 1.38dvh, 12px);
+  --matrix-group-cadence: clamp(7px, 1.02dvh, 9.5px);
+}
+
+.econ-matrix-table {
+  border-spacing: var(--matrix-spacing-x) var(--matrix-spacing-y);
+  font-size: var(--matrix-font);
+  line-height: 1.12;
+}
+
+@media (min-height: 601px) {
+  .econ-matrix-table {
+    min-height: 100%;
+    height: 100%;
+  }
+
+  .econ-matrix-table thead tr {
+    height: 1px;
+  }
+}
+
+.econ-matrix-head-cell {
+  padding-block: var(--matrix-head-py);
+  font-size: var(--matrix-head-font);
+  line-height: 1.1;
+}
+
+.econ-matrix-cell {
+  padding-block: var(--matrix-cell-py);
+  line-height: 1.12;
+}
+
+.econ-matrix-group-title {
+  font-size: var(--matrix-group-title);
+  line-height: 1.1;
+}
+
+.econ-matrix-group-cadence {
+  font-size: var(--matrix-group-cadence);
+  line-height: 1.05;
+}
+
+.econ-matrix-sticky-1 {
+  width: 62px;
+  min-width: 62px;
+  max-width: 62px;
+}
+
+.econ-matrix-sticky-2 {
+  inset-inline-start: 62px;
+  width: 94px;
+  min-width: 94px;
+  box-shadow: 4px 0 10px -6px rgba(15, 23, 42, 0.14);
+}
+
+[dir='rtl'] .econ-matrix-sticky-2 {
+  box-shadow: -4px 0 10px -6px rgba(15, 23, 42, 0.14);
+}
+
+.dark .econ-matrix-sticky-2,
+.amoled-mode .econ-matrix-sticky-2 {
+  box-shadow: 4px 0 10px -6px rgba(0, 0, 0, 0.65);
+}
+
+.dark [dir='rtl'] .econ-matrix-sticky-2,
+.amoled-mode [dir='rtl'] .econ-matrix-sticky-2 {
+  box-shadow: -4px 0 10px -6px rgba(0, 0, 0, 0.65);
+}
+
+@media (max-height: 650px) {
+  .econ-matrix-cq {
+    --matrix-font: clamp(8.5px, 1.45dvh, 10.5px);
+    --matrix-head-font: clamp(7.5px, 1.22dvh, 9.5px);
+    --matrix-cell-py: 1.25px;
+    --matrix-head-py: 1.25px;
+    --matrix-spacing-y: 0.75px;
+    --matrix-group-title: clamp(8px, 1.32dvh, 10.5px);
+  }
+}
+
+@media (max-height: 540px) {
+  .econ-matrix-cq {
+    --matrix-cell-py: 0.75px;
+    --matrix-head-py: 0.75px;
+    --matrix-spacing-y: 0.5px;
+  }
+  .econ-matrix-group-cadence-single {
+    display: none;
+  }
+  .econ-loans-grid {
+    grid-template-rows: none;
+    grid-auto-rows: minmax(168px, 1fr);
+  }
+}
+
+@container econ-modal (max-width: 379px) {
+  .econ-action-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container econ-modal (max-width: 479px) {
+  .econ-loans-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: minmax(182px, auto);
+  }
+}
+
+@container econ-modal (max-width: 420px) {
+  .econ-kpi-grid {
+    gap: 0.25rem;
+  }
+  .econ-matrix-cq {
+    --matrix-font: clamp(9px, 1.38dvh, 11px);
+    --matrix-head-font: clamp(8px, 1.22dvh, 9.5px);
+    --matrix-group-title: clamp(8px, 1.3dvh, 10.5px);
+  }
+  .econ-matrix-sticky-1 {
+    width: 54px;
+    min-width: 54px;
+    max-width: 54px;
+  }
+  .econ-matrix-sticky-2 {
+    inset-inline-start: 54px;
+    width: 84px;
+    min-width: 84px;
+  }
+}
+
+@container econ-modal (min-width: 580px) {
+  .econ-matrix-table {
+    min-width: 100%;
+  }
+  .econ-matrix-cq {
+    --matrix-font: clamp(9.5px, 1.45dvh, 12px);
+    --matrix-spacing-x: 1.75px;
+  }
+  .econ-matrix-sticky-1 {
+    width: 72px;
+    min-width: 72px;
+    max-width: 72px;
+  }
+  .econ-matrix-sticky-2 {
+    inset-inline-start: 72px;
+    width: 112px;
+    min-width: 112px;
+  }
+}
+
+@container econ-modal (min-width: 740px) {
+  .econ-matrix-cq {
+    --matrix-font: clamp(10px, 1.5dvh, 12.5px);
+  }
+}
+
+@container econ-modal (min-width: 960px) {
+  .econ-matrix-sticky-1 {
+    width: 84px;
+    min-width: 84px;
+    max-width: 84px;
+  }
+  .econ-matrix-sticky-2 {
+    inset-inline-start: 84px;
+    width: 128px;
+    min-width: 128px;
+  }
+  .econ-matrix-cq {
+    --matrix-font: clamp(10.5px, 1.54dvh, 13px);
+  }
+}
+
+/* Split analysis layout for wide tablets & desktops regardless of viewport height */
+@container econ-modal (min-width: 720px) {
+  .econ-split-panel {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0.875rem;
+    align-items: stretch;
+  }
+  .econ-split-main {
+    grid-column: span 7 / span 7;
+    min-height: 0;
+  }
+  .econ-split-side {
+    grid-column: span 5 / span 5;
+    min-height: 0;
+    overflow-y: auto;
+    border-inline-start: 1px solid rgba(163, 163, 163, 0.25);
+    padding-inline-start: 0.875rem;
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+/* Compact landscape split for constrained-height phones/tablets */
+@media (max-height: 620px) {
+  @container econ-modal (min-width: 600px) {
+    .econ-split-panel {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 0.625rem;
+      align-items: stretch;
+    }
+    .econ-split-main {
+      grid-column: span 7 / span 7;
+      min-height: 0;
+    }
+    .econ-split-side {
+      grid-column: span 5 / span 5;
+      min-height: 0;
+      overflow-y: auto;
+      border-inline-start: 1px solid rgba(163, 163, 163, 0.28);
+      padding-inline-start: 0.625rem;
+      border-top: 0;
+      padding-top: 0;
+    }
+    .econ-compare-panel {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 0.625rem;
+      align-items: stretch;
+    }
+    .econ-compare-kpis {
+      grid-column: span 4 / span 4;
+      order: 2;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.375rem;
+      border-inline-start: 1px solid rgba(163, 163, 163, 0.28);
+      padding-inline-start: 0.625rem;
+    }
+    .econ-compare-kpis .econ-kpi-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .econ-compare-kpis .econ-kpi-grid-3 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .econ-compare-chart {
+      grid-column: span 8 / span 8;
+      order: 1;
+      min-height: 0;
+    }
+  }
+}
+
+@container econ-chart (max-width: 360px) {
+  .econ-svg-area {
+    max-height: 152px;
+  }
+  .econ-svg-compare {
+    max-height: 168px;
+  }
+  .econ-svg-tsf {
+    max-height: 204px;
+  }
+  .econ-svg-detail {
+    max-height: 210px;
+  }
+  .econ-svg-tall {
+    max-height: 234px;
+  }
+}
+
+@container econ-chart (min-width: 520px) {
+  .econ-svg-area {
+    max-height: 250px;
+  }
+  .econ-svg-compare {
+    max-height: 280px;
+  }
+  .econ-svg-tsf {
+    max-height: 365px;
+  }
+  .econ-svg-detail {
+    max-height: 380px;
+  }
+  .econ-svg-tall {
+    max-height: 460px;
+  }
+}
+
+@container econ-chart (min-width: 720px) {
+  .econ-svg-area {
+    max-height: 295px;
+  }
+  .econ-svg-compare {
+    max-height: 330px;
+  }
+  .econ-svg-tsf {
+    max-height: 410px;
+  }
+  .econ-svg-detail {
+    max-height: 430px;
+  }
+  .econ-svg-tall {
+    max-height: 510px;
+  }
+}
+
+@media (max-height: 580px) {
+  .econ-svg-area {
+    max-height: clamp(102px, 32dvh, 172px);
+  }
+  .econ-svg-compare {
+    max-height: clamp(118px, 36dvh, 198px);
+  }
+  .econ-svg-tsf {
+    max-height: clamp(138px, 42dvh, 224px);
+  }
+  .econ-svg-detail {
+    max-height: clamp(136px, 40dvh, 206px);
+  }
+  .econ-svg-tall {
+    max-height: clamp(144px, 44dvh, 236px);
+  }
+}
