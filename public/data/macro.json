@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "syncedAt": 1797188246328,
+  "syncedAt": 1797210484736,
   "sourcesUsed": [
     "Federal Reserve",
     "CNBC Economy",
@@ -11,21 +11,26 @@
     {
       "media": "Federal Reserve",
       "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
-      "pubDate": "2026-12-13"
+      "pubDate": "2026-12-14"
     },
     {
       "media": "Federal Reserve",
       "title": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
-      "pubDate": "2026-12-13"
+      "pubDate": "2026-12-14"
     },
     {
       "media": "Federal Reserve",
       "title": "Federal Reserve issues FOMC statement",
-      "pubDate": "2026-12-13"
+      "pubDate": "2026-12-14"
     },
     {
       "media": "Federal Reserve",
       "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+      "pubDate": "2026-12-14"
+    },
+    {
+      "media": "CNBC Economy",
+      "title": "Fed&apos;s Warsh may not be able to avoid the Cook case much longer",
       "pubDate": "2026-12-13"
     },
     {
@@ -44,29 +49,24 @@
       "pubDate": "2026-12-10"
     },
     {
-      "media": "CNBC Economy",
-      "title": "Retail sales growth hits 18-month low, but holiday spending is on, CNBC/NRF monitor shows",
-      "pubDate": "2026-12-10"
-    },
-    {
       "media": "Google Business",
-      "title": "Banks scramble to block a credit card rate cap as Washington eyes a crackdown - AP News",
+      "title": "Credit card bills might go up for millions: ‘Unwelcome news’ - Cleveland.com",
       "pubDate": "2026-12-13"
     },
     {
       "media": "Google Business",
-      "title": "AI is changing how shoppers find gifts this holiday season - CNBC",
+      "title": "Wall Street Fears Deeper ‘Washout’ Is Needed for Stocks Rebound - Bloomberg",
       "pubDate": "2026-12-13"
     },
     {
       "media": "Google Business",
-      "title": "Dutch Bros CEO says Gen Z and Alpha staffers don’t want to be ‘micromanaged by 1,000 little rules’ - Fortune",
+      "title": "Holiday delivery costs rise due to fuel surcharges and steeper free shipping thresholds - AP News",
       "pubDate": "2026-12-13"
     },
     {
       "media": "Google Business",
-      "title": "Fed's rate hike just made your holiday shopping more expensive - Yahoo Finance",
-      "pubDate": "2026-12-11"
+      "title": "Banks scramble to block a credit card rate cap as Washington eyes a crackdown - PBS",
+      "pubDate": "2026-12-13"
     }
   ]
 }
