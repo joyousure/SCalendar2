@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "syncedAt": 1797234874901,
+  "syncedAt": 1797255375456,
   "sourcesUsed": [
     "Federal Reserve",
     "CNBC Economy",
@@ -30,8 +30,18 @@
     },
     {
       "media": "CNBC Economy",
+      "title": "India’s retail inflation jumps to 6.17% in November, undershooting forecasts",
+      "pubDate": "2026-12-14"
+    },
+    {
+      "media": "CNBC Economy",
+      "title": "Last-minute revelation in Lisa Cook hearing: There’s no DOJ case against her",
+      "pubDate": "2026-12-14"
+    },
+    {
+      "media": "CNBC Economy",
       "title": "Fed&apos;s Warsh may not be able to avoid the Cook case much longer",
-      "pubDate": "2026-12-13"
+      "pubDate": "2026-12-14"
     },
     {
       "media": "CNBC Economy",
@@ -39,33 +49,23 @@
       "pubDate": "2026-12-11"
     },
     {
-      "media": "CNBC Economy",
-      "title": "U.S. budget deficit jumped in November, now up 28% from a year ago on debt financing burden",
-      "pubDate": "2026-12-10"
-    },
-    {
-      "media": "CNBC Economy",
-      "title": "U.S. consumer prices dip in November, but annual rate still 3.7%",
-      "pubDate": "2026-12-10"
-    },
-    {
       "media": "Google Business",
-      "title": "Asia stocks rally into rate decisions, Nvidia test - Reuters",
+      "title": "BP Strikes $3.6 Billion Deal to Sell Its Last North Sea Business - The New York Times",
       "pubDate": "2026-12-14"
     },
     {
       "media": "Google Business",
-      "title": "Stock futures rise following a losing week for traders: Live updates - CNBC",
+      "title": "Gold falls as rising oil prices stoke rate hike fears - Reuters",
       "pubDate": "2026-12-14"
     },
     {
       "media": "Google Business",
-      "title": "Vietnam’s Sun PhuQuoc Airways Inks $19.5 Billion Boeing Jet Deal - Bloomberg.com",
-      "pubDate": "2026-12-13"
+      "title": "AI is booming — and it's suffocating the rest of the economy - Business Insider",
+      "pubDate": "2026-12-14"
     },
     {
       "media": "Google Business",
-      "title": "Documents show Vietnamese authorities have approved plans for a $920 million Trump Tower in Hanoi - AP News",
+      "title": "World shares mostly gain after AI stocks steady on Wall Street - AP News",
       "pubDate": "2026-12-14"
     }
   ]
