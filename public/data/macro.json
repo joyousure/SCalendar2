@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "syncedAt": 1797210484736,
+  "syncedAt": 1797234874901,
   "sourcesUsed": [
     "Federal Reserve",
     "CNBC Economy",
@@ -50,23 +50,23 @@
     },
     {
       "media": "Google Business",
-      "title": "Credit card bills might go up for millions: ‘Unwelcome news’ - Cleveland.com",
+      "title": "Asia stocks rally into rate decisions, Nvidia test - Reuters",
+      "pubDate": "2026-12-14"
+    },
+    {
+      "media": "Google Business",
+      "title": "Stock futures rise following a losing week for traders: Live updates - CNBC",
+      "pubDate": "2026-12-14"
+    },
+    {
+      "media": "Google Business",
+      "title": "Vietnam’s Sun PhuQuoc Airways Inks $19.5 Billion Boeing Jet Deal - Bloomberg.com",
       "pubDate": "2026-12-13"
     },
     {
       "media": "Google Business",
-      "title": "Wall Street Fears Deeper ‘Washout’ Is Needed for Stocks Rebound - Bloomberg",
-      "pubDate": "2026-12-13"
-    },
-    {
-      "media": "Google Business",
-      "title": "Holiday delivery costs rise due to fuel surcharges and steeper free shipping thresholds - AP News",
-      "pubDate": "2026-12-13"
-    },
-    {
-      "media": "Google Business",
-      "title": "Banks scramble to block a credit card rate cap as Washington eyes a crackdown - PBS",
-      "pubDate": "2026-12-13"
+      "title": "Documents show Vietnamese authorities have approved plans for a $920 million Trump Tower in Hanoi - AP News",
+      "pubDate": "2026-12-14"
     }
   ]
 }
