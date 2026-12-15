@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "syncedAt": 1797296976471,
+  "syncedAt": 1797320079104,
   "sourcesUsed": [
     "Federal Reserve",
     "CNBC Economy",
@@ -30,6 +30,11 @@
     },
     {
       "media": "CNBC Economy",
+      "title": "China&apos;s economy shows continued weakness in November as key economic indicators disappoint",
+      "pubDate": "2026-12-15"
+    },
+    {
+      "media": "CNBC Economy",
       "title": "India’s retail inflation jumps to 6.17% in November, undershooting forecasts",
       "pubDate": "2026-12-14"
     },
@@ -44,19 +49,9 @@
       "pubDate": "2026-12-14"
     },
     {
-      "media": "CNBC Economy",
-      "title": "Government stock-trading ban tops voters’ priorities as corruption concerns grip U.S.: CNBC survey",
-      "pubDate": "2026-12-11"
-    },
-    {
       "media": "Google Business",
       "title": "Billionaire Warren Buffett leaves money for his family and all the longtime employees at his HQ - AP News",
       "pubDate": "2026-12-15"
-    },
-    {
-      "media": "Google Business",
-      "title": "Asian Tech Stocks May Get Support From Oracle Beat: Markets Wrap - Bloomberg",
-      "pubDate": "2026-12-14"
     },
     {
       "media": "Google Business",
@@ -65,7 +60,12 @@
     },
     {
       "media": "Google Business",
-      "title": "Social Security cuts off state computer connections. Could your benefits be affected? - Cleveland.com",
+      "title": "ORCL Pares Some After-Hours Gains On Heavy Capex, Rising Debt: CFO Warns Margins Will Face Near-Term Pressure Despite Strong Demand - Yahoo Finance",
+      "pubDate": "2026-12-15"
+    },
+    {
+      "media": "Google Business",
+      "title": "CT Unemployment System Shut Down 'Due To Suspicious Activity In System': CTDOL - Patch",
       "pubDate": "2026-12-14"
     }
   ]
