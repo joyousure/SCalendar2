@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "syncedAt": 1797320079104,
+  "syncedAt": 1797340745875,
   "sourcesUsed": [
     "Federal Reserve",
     "CNBC Economy",
@@ -50,23 +50,23 @@
     },
     {
       "media": "Google Business",
-      "title": "Billionaire Warren Buffett leaves money for his family and all the longtime employees at his HQ - AP News",
+      "title": "Oracle Earnings: AI Spending Continues But is Generating Returns - Barron's",
       "pubDate": "2026-12-15"
     },
     {
       "media": "Google Business",
-      "title": "Trump Media shareholders approve merger with cash-strapped nuclear fusion company - CNBC",
-      "pubDate": "2026-12-14"
-    },
-    {
-      "media": "Google Business",
-      "title": "ORCL Pares Some After-Hours Gains On Heavy Capex, Rising Debt: CFO Warns Margins Will Face Near-Term Pressure Despite Strong Demand - Yahoo Finance",
+      "title": "'Very random': Trump's Truth Social venture is merging with a nuclear fusion company - NPR",
       "pubDate": "2026-12-15"
     },
     {
       "media": "Google Business",
-      "title": "CT Unemployment System Shut Down 'Due To Suspicious Activity In System': CTDOL - Patch",
-      "pubDate": "2026-12-14"
+      "title": "Principal's 401(k) outage has lasted almost two weeks. Cybersecurity pros say that's the new normal. - Business Insider",
+      "pubDate": "2026-12-15"
+    },
+    {
+      "media": "Google Business",
+      "title": "Pfizer unveils soft 2027 forecast, expecting $5 billion hit from patent expirations - CNBC",
+      "pubDate": "2026-12-15"
     }
   ]
 }
