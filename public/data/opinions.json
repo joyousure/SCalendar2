@@ -1,27 +1,27 @@
 {
   "ok": true,
-  "syncedAt": 1797340694741,
+  "syncedAt": 1797361501572,
   "channelStatuses": [
     {
       "sourceId": "zaobao",
       "ok": true,
       "count": 25,
       "freshCount": 0,
-      "durationMs": 2124
+      "durationMs": 3319
     },
     {
       "sourceId": "lifeweek",
       "ok": false,
       "count": 0,
       "freshCount": 0,
-      "durationMs": 37398
+      "durationMs": 7591
     },
     {
       "sourceId": "liaowang",
       "ok": false,
       "count": 0,
       "freshCount": 0,
-      "durationMs": 884
+      "durationMs": 653
     }
   ],
   "articles": [
