@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "syncedAt": 1797361553030,
+  "syncedAt": 1797382474887,
   "sourcesUsed": [
     "Federal Reserve",
     "CNBC Economy",
@@ -11,22 +11,27 @@
     {
       "media": "Federal Reserve",
       "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
-      "pubDate": "2026-12-15"
+      "pubDate": "2026-12-16"
     },
     {
       "media": "Federal Reserve",
       "title": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
-      "pubDate": "2026-12-15"
+      "pubDate": "2026-12-16"
     },
     {
       "media": "Federal Reserve",
       "title": "Federal Reserve issues FOMC statement",
-      "pubDate": "2026-12-15"
+      "pubDate": "2026-12-16"
     },
     {
       "media": "Federal Reserve",
       "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
-      "pubDate": "2026-12-15"
+      "pubDate": "2026-12-16"
+    },
+    {
+      "media": "CNBC Economy",
+      "title": "Japan exports growth in November sharply misses estimates, imports overshoot expectations",
+      "pubDate": "2026-12-16"
     },
     {
       "media": "CNBC Economy",
@@ -44,28 +49,23 @@
       "pubDate": "2026-12-15"
     },
     {
-      "media": "CNBC Economy",
-      "title": "India’s retail inflation jumps to 6.17% in November, undershooting forecasts",
-      "pubDate": "2026-12-14"
-    },
-    {
       "media": "Google Business",
-      "title": "Hotter-than-expected wholesale inflation keeps Fed rate hike in play for January - Yahoo Finance",
+      "title": "Nvidia stock declines 3%, erasing 50% of its market cap value since October peak - Yahoo Finance",
       "pubDate": "2026-12-15"
     },
     {
       "media": "Google Business",
-      "title": "Dow falls 600 points as another comeback attempt fails with Nvidia hitting new low for year: Live updates - CNBC",
+      "title": "Warren Buffett’s secretary started when she was 17. He left her $3 million in his will, even more than his CFO - Fortune",
       "pubDate": "2026-12-15"
     },
     {
       "media": "Google Business",
-      "title": "'Very random': Trump's Truth Social venture is merging with a nuclear fusion company - NPR",
+      "title": "From ashes of federal hemp ban, GOP senator proposes compromise for states - USA Today",
       "pubDate": "2026-12-15"
     },
     {
       "media": "Google Business",
-      "title": "Stock Market Today: Dow Drops On Hot Inflation; Nvidia Hits New Lows (Live Coverage) - Investor's Business Daily",
+      "title": "Stock Market Today: Dow Erases 2026 Gains — Live Updates - WSJ",
       "pubDate": "2026-12-15"
     }
   ]
