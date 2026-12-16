@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "syncedAt": 1797403011484,
+  "syncedAt": 1797424696508,
   "sourcesUsed": [
     "Federal Reserve",
     "CNBC Economy",
@@ -50,23 +50,23 @@
     },
     {
       "media": "Google Business",
+      "title": "The Dow and Nasdaq have erased their 2026 gains. These markets are still ahead - CNBC",
+      "pubDate": "2026-12-16"
+    },
+    {
+      "media": "Google Business",
+      "title": "Nvidia shares down 50% from peak as more Huang affairs come to light - Euronews",
+      "pubDate": "2026-12-16"
+    },
+    {
+      "media": "Google Business",
       "title": "Nvidia Stock: Hold Your Breath and Sell. The Stock Could Drop to $100. - Barron's",
       "pubDate": "2026-12-16"
     },
     {
       "media": "Google Business",
-      "title": "Nvidia CEO Huang acknowledged more affairs with foreigners, sources say - Reuters",
-      "pubDate": "2026-12-16"
-    },
-    {
-      "media": "Google Business",
-      "title": "Asian stocks struggle as worries over AI trade, US rate hikes weigh - Reuters",
-      "pubDate": "2026-12-16"
-    },
-    {
-      "media": "Google Business",
-      "title": "Stock futures climb as S&amp;P 500 teeters on brink of losing gains for 2026: Live updates - CNBC",
-      "pubDate": "2026-12-16"
+      "title": "Chipotle to remove nonstick grill covers after consumer backlash on social media - NBC News",
+      "pubDate": "2026-12-15"
     }
   ]
 }
