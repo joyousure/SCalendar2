@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "syncedAt": 1797445798616,
+  "syncedAt": 1797467656364,
   "sourcesUsed": [
     "Federal Reserve",
     "CNBC Economy",
@@ -11,22 +11,27 @@
     {
       "media": "Federal Reserve",
       "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
-      "pubDate": "2026-12-16"
+      "pubDate": "2026-12-17"
     },
     {
       "media": "Federal Reserve",
       "title": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
-      "pubDate": "2026-12-16"
+      "pubDate": "2026-12-17"
     },
     {
       "media": "Federal Reserve",
       "title": "Federal Reserve issues FOMC statement",
-      "pubDate": "2026-12-16"
+      "pubDate": "2026-12-17"
     },
     {
       "media": "Federal Reserve",
       "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
-      "pubDate": "2026-12-16"
+      "pubDate": "2026-12-17"
+    },
+    {
+      "media": "CNBC Economy",
+      "title": "Europe’s major central banks poised to follow the Fed with year-end rate hikes",
+      "pubDate": "2026-12-17"
     },
     {
       "media": "CNBC Economy",
@@ -44,28 +49,23 @@
       "pubDate": "2026-12-15"
     },
     {
-      "media": "CNBC Economy",
-      "title": "China&apos;s economy shows continued weakness in November as key economic indicators disappoint",
-      "pubDate": "2026-12-15"
-    },
-    {
       "media": "Google Business",
       "title": "EXCLUSIVE: Google to pay $1 billion, let schools opt out of AI mode in FTC settlement - Reuters",
       "pubDate": "2026-12-16"
     },
     {
       "media": "Google Business",
-      "title": "States sue OpenAI, other AI firms alleging they launched dangerous technology - The Washington Post",
+      "title": "US states sue OpenAI, Anthropic and Google to stop 'ultrahazardous' AI - BBC",
       "pubDate": "2026-12-16"
     },
     {
       "media": "Google Business",
-      "title": "FDA approves blood test that can look for cancer in healthy people. Here's what to know. - CBS News",
+      "title": "Justice Department breached as part of AI-powered hacking wave - CNBC",
       "pubDate": "2026-12-16"
     },
     {
       "media": "Google Business",
-      "title": "Justice Department Hit In Massive AI-Powered Cyberattack Wave - Forbes",
+      "title": "History favors Nvidia bulls: The stock's past 50% drops all ended in recovery - Yahoo Finance",
       "pubDate": "2026-12-16"
     }
   ]
