@@ -1,31 +1,20 @@
 {
   "ok": true,
-  "syncedAt": 1797489506268,
+  "syncedAt": 1797510730065,
   "sourcesUsed": [
-    "Federal Reserve",
     "CNBC Economy",
     "Google Business"
   ],
   "series": {},
   "headlines": [
     {
-      "media": "Federal Reserve",
-      "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
+      "media": "CNBC Economy",
+      "title": "Bank of England holds interest rates at 4%, against expectations",
       "pubDate": "2026-12-17"
     },
     {
-      "media": "Federal Reserve",
-      "title": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
-      "pubDate": "2026-12-17"
-    },
-    {
-      "media": "Federal Reserve",
-      "title": "Federal Reserve issues FOMC statement",
-      "pubDate": "2026-12-17"
-    },
-    {
-      "media": "Federal Reserve",
-      "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+      "media": "CNBC Economy",
+      "title": "Modi’s mega trade deals could turn India into a $2 trillion export powerhouse",
       "pubDate": "2026-12-17"
     },
     {
@@ -39,33 +28,23 @@
       "pubDate": "2026-12-17"
     },
     {
-      "media": "CNBC Economy",
-      "title": "Japan exports growth in November sharply misses estimates, imports overshoot expectations",
-      "pubDate": "2026-12-16"
-    },
-    {
-      "media": "CNBC Economy",
-      "title": "The economy isn&apos;t doing Main Street many favors",
-      "pubDate": "2026-12-15"
-    },
-    {
       "media": "Google Business",
-      "title": "US states sue OpenAI, Anthropic and Google to stop 'ultrahazardous' AI - BBC",
+      "title": "Stock market today: Dow, S&amp;P 500, Nasdaq rise for second day with Lutnick hearing, Micron earnings on deck - Yahoo Finance",
       "pubDate": "2026-12-17"
     },
     {
       "media": "Google Business",
-      "title": "Stock Market News, Dec. 16, 2026: Stocks Bounce Back After Two-Day Decline - WSJ",
+      "title": "New York City Council votes on delivery bill Amazon has fought for months - CNBC",
       "pubDate": "2026-12-17"
     },
     {
       "media": "Google Business",
-      "title": "US Justice Department breached as part of AI-powered hacking wave - Reuters",
-      "pubDate": "2026-12-16"
+      "title": "Moderna, Merck say individualized cancer vaccine showed promising early signs in bladder cancer trial - CNBC",
+      "pubDate": "2026-12-17"
     },
     {
       "media": "Google Business",
-      "title": "Senate passes Chinese car ban, sends to House - Politico",
+      "title": "Four US states sue American, Chinese AI giants, demand independent safety oversight - Reuters",
       "pubDate": "2026-12-17"
     }
   ]
