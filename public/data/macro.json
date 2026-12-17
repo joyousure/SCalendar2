@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "syncedAt": 1797467656364,
+  "syncedAt": 1797489506268,
   "sourcesUsed": [
     "Federal Reserve",
     "CNBC Economy",
@@ -30,6 +30,11 @@
     },
     {
       "media": "CNBC Economy",
+      "title": "Singapore non-oil exports growth plunges in November, missing expectations by a wide margin",
+      "pubDate": "2026-12-17"
+    },
+    {
+      "media": "CNBC Economy",
       "title": "Europe’s major central banks poised to follow the Fed with year-end rate hikes",
       "pubDate": "2026-12-17"
     },
@@ -44,29 +49,24 @@
       "pubDate": "2026-12-15"
     },
     {
-      "media": "CNBC Economy",
-      "title": "Wholesale prices fell 0.1% in November, but core excluding food and energy rose 0.4%",
-      "pubDate": "2026-12-15"
-    },
-    {
-      "media": "Google Business",
-      "title": "EXCLUSIVE: Google to pay $1 billion, let schools opt out of AI mode in FTC settlement - Reuters",
-      "pubDate": "2026-12-16"
-    },
-    {
       "media": "Google Business",
       "title": "US states sue OpenAI, Anthropic and Google to stop 'ultrahazardous' AI - BBC",
+      "pubDate": "2026-12-17"
+    },
+    {
+      "media": "Google Business",
+      "title": "Stock Market News, Dec. 16, 2026: Stocks Bounce Back After Two-Day Decline - WSJ",
+      "pubDate": "2026-12-17"
+    },
+    {
+      "media": "Google Business",
+      "title": "US Justice Department breached as part of AI-powered hacking wave - Reuters",
       "pubDate": "2026-12-16"
     },
     {
       "media": "Google Business",
-      "title": "Justice Department breached as part of AI-powered hacking wave - CNBC",
-      "pubDate": "2026-12-16"
-    },
-    {
-      "media": "Google Business",
-      "title": "History favors Nvidia bulls: The stock's past 50% drops all ended in recovery - Yahoo Finance",
-      "pubDate": "2026-12-16"
+      "title": "Senate passes Chinese car ban, sends to House - Politico",
+      "pubDate": "2026-12-17"
     }
   ]
 }
