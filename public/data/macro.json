@@ -1,15 +1,36 @@
 {
   "ok": true,
-  "syncedAt": 1797510730065,
+  "syncedAt": 1797532103000,
   "sourcesUsed": [
+    "Federal Reserve",
     "CNBC Economy",
     "Google Business"
   ],
   "series": {},
   "headlines": [
     {
+      "media": "Federal Reserve",
+      "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+      "pubDate": "2026-12-17"
+    },
+    {
+      "media": "Federal Reserve",
+      "title": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
+      "pubDate": "2026-12-17"
+    },
+    {
+      "media": "Federal Reserve",
+      "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
+      "pubDate": "2026-12-17"
+    },
+    {
+      "media": "Federal Reserve",
+      "title": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
+      "pubDate": "2026-12-17"
+    },
+    {
       "media": "CNBC Economy",
-      "title": "Bank of England holds interest rates at 4%, against expectations",
+      "title": "European Central Bank follows Fed with rate hike after surprise UK hold",
       "pubDate": "2026-12-17"
     },
     {
@@ -29,22 +50,22 @@
     },
     {
       "media": "Google Business",
-      "title": "Stock market today: Dow, S&amp;P 500, Nasdaq rise for second day with Lutnick hearing, Micron earnings on deck - Yahoo Finance",
+      "title": "Tech Buoys US Stocks While Oil Rally Hits Bonds: Markets Wrap - Bloomberg",
       "pubDate": "2026-12-17"
     },
     {
       "media": "Google Business",
-      "title": "New York City Council votes on delivery bill Amazon has fought for months - CNBC",
+      "title": "Google to let NYC schools opt out of AI search features under $1B settlement - Gothamist",
       "pubDate": "2026-12-17"
     },
     {
       "media": "Google Business",
-      "title": "Moderna, Merck say individualized cancer vaccine showed promising early signs in bladder cancer trial - CNBC",
+      "title": "Congress passes bill banning Chinese vehicles in U.S., sends to Trump - CNBC",
       "pubDate": "2026-12-17"
     },
     {
       "media": "Google Business",
-      "title": "Four US states sue American, Chinese AI giants, demand independent safety oversight - Reuters",
+      "title": "Tech rally lifts shares as Europe's central banks diverge - Reuters",
       "pubDate": "2026-12-17"
     }
   ]
