@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "syncedAt": 1797597317370,
+  "syncedAt": 1797618679388,
   "sourcesUsed": [
     "Federal Reserve",
     "CNBC Economy",
@@ -50,22 +50,22 @@
     },
     {
       "media": "Google Business",
-      "title": "Elizabeth Holmes asks to be freed from prison in new challenge to Theranos conviction - CNBC",
+      "title": "Theranos founder Elizabeth Holmes files motion to vacate conviction - The Washington Post",
       "pubDate": "2026-12-18"
     },
     {
       "media": "Google Business",
-      "title": "NYC passes Delivery Protection Act that would limit Amazon’s third-party deliveries - The Verge",
-      "pubDate": "2026-12-17"
-    },
-    {
-      "media": "Google Business",
-      "title": "US Stock Rally Fades as Micron Tempers AI Optimism: Markets Wrap - Bloomberg",
+      "title": "Stock Market Today: Major Indexes Extend Gains Even as Micron Shares Slide - WSJ",
       "pubDate": "2026-12-18"
     },
     {
       "media": "Google Business",
-      "title": "Banning Chinese cars for 15 years won’t fix Detroit’s real problem—and may leave it further behind, says auto analyst - Fortune",
+      "title": "German semiconductor stocks fall after Micron’s post-earnings slump - Yahoo Finance",
+      "pubDate": "2026-12-18"
+    },
+    {
+      "media": "Google Business",
+      "title": "An eerie similarity to 1929 emerges as markets head toward record-breaking options expiry - CNBC",
       "pubDate": "2026-12-18"
     }
   ]
