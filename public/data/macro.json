@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "syncedAt": 1797553969254,
+  "syncedAt": 1797575655920,
   "sourcesUsed": [
     "Federal Reserve",
     "CNBC Economy",
@@ -30,7 +30,7 @@
     },
     {
       "media": "CNBC Economy",
-      "title": "Japan core inflation surges to highest in a year as markets brace for BOJ decision",
+      "title": "Japan raises rates to fresh 31-year high as core inflation surges to highest in a year",
       "pubDate": "2026-12-18"
     },
     {
@@ -50,22 +50,22 @@
     },
     {
       "media": "Google Business",
-      "title": "New York City approves safety bill regulating Amazon package deliveries - Reuters",
+      "title": "NYC passes Delivery Protection Act that would limit Amazon’s third-party deliveries - The Verge",
       "pubDate": "2026-12-17"
     },
     {
       "media": "Google Business",
-      "title": "TikTok hit with record €1.9bn EU fine over impact of ‘slot machine-like’ app - The Guardian",
-      "pubDate": "2026-12-17"
+      "title": "Elizabeth Holmes Files Motion to Vacate Theranos Fraud Conviction - The New York Times",
+      "pubDate": "2026-12-18"
     },
     {
       "media": "Google Business",
-      "title": "Micron Revenue Growth Soars, Buyback Authorization Boosted by $36 Billion - WSJ",
-      "pubDate": "2026-12-17"
+      "title": "Nasdaq-100 futures slide, dragged lower by Micron’s post-earnings slump: Live updates - CNBC",
+      "pubDate": "2026-12-18"
     },
     {
       "media": "Google Business",
-      "title": "US lawmakers vote to ban Chinese vehicle sales until 2042 - BBC",
+      "title": "The EU fines TikTok $2 billion over its 'addictive' design - NPR",
       "pubDate": "2026-12-17"
     }
   ]
