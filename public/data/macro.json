@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "syncedAt": 1797640324804,
+  "syncedAt": 1797661851428,
   "sourcesUsed": [
     "Federal Reserve",
     "CNBC Economy",
@@ -50,22 +50,22 @@
     },
     {
       "media": "Google Business",
+      "title": "Nvidia offers new details of White House pressure campaign to reinstate CEO Jensen Huang - NBC News",
+      "pubDate": "2026-12-19"
+    },
+    {
+      "media": "Google Business",
       "title": "What to know about Elizabeth Holmes and her fight to get her fraud conviction thrown out - AP News",
       "pubDate": "2026-12-18"
     },
     {
       "media": "Google Business",
-      "title": "Letter raises questions about when Nvidia board decided to bring back Jensen Huang as CEO - Yahoo Finance",
-      "pubDate": "2026-12-18"
+      "title": "Commerce Department blacklists dozens of foreign firms, including Megaspeed unit - The Hill",
+      "pubDate": "2026-12-19"
     },
     {
       "media": "Google Business",
-      "title": "Commerce Department adds dozens of foreign companies to blacklist - Axios",
-      "pubDate": "2026-12-18"
-    },
-    {
-      "media": "Google Business",
-      "title": "Howard Lutnick gives Jensen Huang a $300 billion day—and Trump more headaches in Congress - Fortune",
+      "title": "Anthropic market cap tops $2 trillion as stock soars to record high - Yahoo Finance",
       "pubDate": "2026-12-18"
     }
   ]
